@@ -1,26 +1,490 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --scrollbar-track: #0b0e1e;
+  --scrollbar-thumb: #353f69;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* ==========================================================================
+   DARK THEME — Cosmic Space + Neon Purple / Electric Blue / Subtle Pink
+   ========================================================================== */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #070815;
+  --bg-elevated: #0d1126;
+  --panel: #11172f;
+  --panel-2: #172040;
+  --panel-inset: #0b1024;
+  --header-bg: rgba(9, 12, 28, 0.88);
+  --line: #273257;
+  --line-strong: #39487a;
+
+  --text: #eef3ff;
+  --text-body: #cbd5ee;
+  --muted: #98a6c7;
+
+  --blue: #5aa9ff;
+  --cyan: #52d7e8;
+  --violet: #9d7bff;
+  --pink: #f472b6;
+  --green: #4ade9d;
+  --amber: #f7c36a;
+  --danger: #f58ca6;
+
+  --cta-bg: linear-gradient(135deg, #60a5fa 0%, #8b5cf6 52%, #ec4899 100%);
+  --cta-text: #ffffff;
+  --cta-os-bg: linear-gradient(135deg, #6fc7ff, #60e0d1);
+  --cta-os-text: #06121d;
+
+  --pill-active-bg: #25386e;
+  --pill-active-border: #5572c4;
+  --pill-active-text: #ffffff;
+
+  --term-bg: #172347;
+  --term-text: #9fd3ff;
+  --term-border: #2e457a;
+
+  --code-bg: #080c1c;
+  --code-text: #dbe7ff;
+  --code-border: #253359;
+
+  --callout-bg: #10243d;
+  --callout-border: #52d7e8;
+  --callout-text: #d0ebfb;
+
+  --analogy-bg: #2a2118;
+  --analogy-border: #6b5431;
+  --analogy-title: #ffe2ad;
+  --analogy-text: #e6d4b5;
+
+  --success-bg: #13362f;
+  --success-border: #277a6f;
+  --success-text: #9bf0d2;
+
+  --running-bg: #174e34;
+  --running-border: #22c55e;
+  --running-text: #dcfce7;
+
+  --warn-bg: #362a18;
+  --warn-border: #806333;
+  --warn-text: #ffdf9f;
+
+  --danger-bg: #3d1d2d;
+  --danger-border: #994964;
+  --danger-text: #ffd6e2;
+
+  --card-shadow: 0 18px 42px rgba(2, 4, 15, 0.48);
+  --scrollbar-track: #090c1c;
+  --scrollbar-thumb: #35416b;
+  accent-color: #8b5cf6;
+}
+
+/* ==========================================================================
+   LIGHT THEME — Clean Celestial Surface + Soft Violet & Electric Blue Accents
+   ========================================================================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6fc;
+  --bg-elevated: #eef1fa;
+  --panel: #ffffff;
+  --panel-2: #f1f4fb;
+  --panel-inset: #f7f8fd;
+  --header-bg: rgba(255, 255, 255, 0.9);
+  --line: #dce2f2;
+  --line-strong: #c2cbe5;
+
+  --text: #10152b;
+  --text-body: #2c3657;
+  --muted: #525f80;
+
+  --blue: #2563eb;
+  --cyan: #0891b2;
+  --violet: #6d28d9;
+  --pink: #db2777;
+  --green: #059669;
+  --amber: #b45309;
+  --danger: #be123c;
+
+  --cta-bg: linear-gradient(135deg, #2563eb 0%, #6d28d9 62%, #db2777 100%);
+  --cta-text: #ffffff;
+  --cta-os-bg: linear-gradient(135deg, #2563eb, #0891b2);
+  --cta-os-text: #ffffff;
+
+  --pill-active-bg: #ebe9fe;
+  --pill-active-border: #8b5cf6;
+  --pill-active-text: #4c1d95;
+
+  --term-bg: #eef2ff;
+  --term-text: #3730a3;
+  --term-border: #c7d2fe;
+
+  --code-bg: #11182c;
+  --code-text: #e2e8f0;
+  --code-border: #283556;
+
+  --callout-bg: #eff6ff;
+  --callout-border: #2563eb;
+  --callout-text: #1e3a8a;
+
+  --analogy-bg: #fffbeb;
+  --analogy-border: #f59e0b;
+  --analogy-title: #92400e;
+  --analogy-text: #78350f;
+
+  --success-bg: #ecfdf5;
+  --success-border: #34d399;
+  --success-text: #065f46;
+
+  --running-bg: #dcfce7;
+  --running-border: #16a34a;
+  --running-text: #14532d;
+
+  --warn-bg: #fffbeb;
+  --warn-border: #fbbf24;
+  --warn-text: #92400e;
+
+  --danger-bg: #fff1f2;
+  --danger-border: #fda4af;
+  --danger-text: #9f1239;
+
+  --card-shadow: 0 12px 30px rgba(30, 41, 88, 0.08);
+  --scrollbar-track: #e8ecf7;
+  --scrollbar-thumb: #b4bed9;
+  accent-color: #6d28d9;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --font-sans: var(--font-ibm-arabic), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  text-align: start;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(960px 520px at 84% -8%, rgba(124, 58, 237, 0.22), transparent 62%),
+    radial-gradient(840px 500px at 8% 18%, rgba(37, 99, 235, 0.16), transparent 60%),
+    radial-gradient(640px 440px at 70% 85%, rgba(236, 72, 153, 0.09), transparent 65%);
+  background-repeat: no-repeat;
+}
+
+:root[data-theme="light"] body {
+  background-image:
+    radial-gradient(920px 500px at 86% -8%, rgba(109, 40, 217, 0.08), transparent 60%),
+    radial-gradient(800px 460px at 10% 18%, rgba(37, 99, 235, 0.07), transparent 58%),
+    radial-gradient(620px 420px at 72% 88%, rgba(219, 39, 119, 0.05), transparent 65%);
+  background-repeat: no-repeat;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+/* Shared theme-reactive surfaces */
+.studio-panel {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+.studio-hero {
+  background-color: var(--panel);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--card-shadow);
+}
+
+:root[data-theme="dark"] .studio-hero {
+  background:
+    radial-gradient(circle at 14% 16%, rgba(88, 92, 230, 0.2), transparent 42%),
+    linear-gradient(155deg, #151c3a 0%, #0e142b 100%);
+}
+
+:root[data-theme="light"] .studio-hero {
+  background:
+    radial-gradient(circle at 14% 16%, rgba(109, 40, 217, 0.06), transparent 45%),
+    linear-gradient(155deg, #ffffff 0%, #f5f7fe 100%);
+}
+
+.studio-inset {
+  background-color: var(--panel-inset);
+  border: 1px solid var(--line);
+}
+
+/* Accessible focus rings */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* Visually hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.625rem;
+  background: var(--violet);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Comfortable Arabic educational reading typography */
+.lesson-prose {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--text-body);
+  text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  .lesson-prose {
+    font-size: 1.125rem;
+    line-height: 1.9;
+  }
+}
+
+.lesson-prose p + p {
+  margin-block-start: 1rem;
+}
+
+/* Inline English technical term isolation */
+.ltr-term {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-family: var(--font-mono), var(--font-sans);
+  font-size: 0.88em;
+  font-weight: 500;
+  line-height: 1.4;
+  padding-inline: 0.42em;
+  padding-block: 0.06em;
+  margin-inline: 0.14em;
+  border-radius: 0.375rem;
+  background-color: var(--term-bg);
+  color: var(--term-text);
+  border: 1px solid var(--term-border);
+  vertical-align: baseline;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.code-surface {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-family: var(--font-mono);
+  background-color: var(--code-bg);
+  color: var(--code-text);
+  border-radius: 0.75rem;
+  border: 1px solid var(--code-border);
+  overflow-x: auto;
+}
+
+/* Reference CPU core busy scan line */
+@keyframes core-scan {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.core-busy-bar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+  animation: core-scan 1.5s linear infinite;
+}
+
+/* Subtle cosmic portal card 3D hover and neon border glow */
+.portal-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.35s ease,
+    background-color 0.28s ease;
+}
+
+@media (hover: hover) {
+  .portal-card:hover {
+    transform: translateY(-7px) perspective(900px) rotateX(var(--rx, 2deg)) rotateY(var(--ry, -2deg));
+  }
+}
+
+.portal-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* Native modal dialog rules */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-inline-size: min(32rem, calc(100dvw - 2rem));
+  max-block-size: calc(100dvh - 3rem);
+  overflow: auto;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(4, 6, 18, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* Smooth top-layer entry & exit animation for Glossary focus dialog */
+dialog.cosmic-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cosmic-dialog {
+    transform: scale(0.94) translateY(10px);
+  }
+}
+
+dialog.cosmic-dialog:modal {
+  max-inline-size: min(56rem, calc(100dvw - 2rem));
+}
+
+dialog.cosmic-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.cosmic-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cosmic-dialog[open]:where(:not([data-closing])) {
+    transform: scale(1) translateY(0);
+  }
+
+  @starting-style {
+    dialog.cosmic-dialog[open]:where(:not([data-closing])) {
+      transform: scale(0.94) translateY(10px);
+    }
+  }
+}
+
+dialog.cosmic-dialog::backdrop {
+  background-color: rgba(4, 6, 18, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.cosmic-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(4, 6, 18, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  dialog.cosmic-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgba(4, 6, 18, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.cosmic-dialog,
+  dialog.cosmic-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* High contrast / Forced Colors Mode support */
+@media (forced-colors: active) {
+  .ltr-term {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  [aria-current="page"] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .portal-card:hover,
+  .portal-card:active {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
